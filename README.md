@@ -1,6 +1,6 @@
-# EXPERIMENT--05-INTERFACING-A-4X4-MATRIX-KEYPAD-AND-DISPLAY-THE-OUTPUT-ON-LCD
-
-## Aim: 
+# EXPERIMENT 05 INTERFACING A 4X4 MATRIX KEYPAD AND DISPLAY THE OUTPUTON LCD
+## NAME: Koppala Naveen
+## Aim: 212223100023
 To Interface a 4X4 matrix keypad and show the output on 16X2 LCD display to ARM controller , and simulate it in Proteus
 ## Components required: 
 STM32 CUBE IDE, Proteus 8 simulator .
@@ -179,80 +179,147 @@ https://engineeringxpert.com/wp-content/uploads/2022/04/26.png
 
 ## CIRCUIT DIAGRAM 
  
- 
-<img width="1157" height="843" alt="Screenshot 2026-11-27 131210" src="https://github.com/user-attachments/assets/98d2c135-89cf-4c99-a25c-3c3273dbb244" />
-
 
 ## STM 32 CUBE PROGRAM :
-
 ```
+#include "main.h"
+#include "lcd.h"
+#include <stdbool.h>
 
-* USER CODE BEGIN Header */
+bool col1,col2,col3,col4;
 
-  /* USER CODE BEGIN Error_Handler_Debug */
+void key(void);
 
-  /* User can add his own implementation to report the HAL error return state */
+Lcd_PortType ports[] = {GPIOA,GPIOA,GPIOA,GPIOA};
+Lcd_PinType pins[] = {GPIO_PIN_3,GPIO_PIN_2,GPIO_PIN_1,GPIO_PIN_0};
+Lcd_HandleTypeDef lcd;
 
-  __disable_irq();
-
-  while (1)
-
-  {
-
-  }
-
-  /* USER CODE END Error_Handler_Debug */
-
-}
-
-
-
-#ifdef  USE_FULL_ASSERT
-
-/**
-
-  * @brief  Reports the name of the source file and the source line number
-
-  *         where the assert_param error has occurred.
-
-  * @param  file: pointer to the source file name
-
-  * @param  line: assert_param error line source number
-
-  * @retval None
-
-  */
-
-void assert_failed(uint8_t *file, uint32_t line)
-
+int main(void)
 {
-
-  /* USER CODE BEGIN 6 */
-
-  /* User can add his own implementation to report the file name and line number,
-
-     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
-
-  /* USER CODE END 6 */
-
+  HAL_Init();
+  SystemClock_Config();
+  MX_GPIO_Init();
+  while (1)
+  {
+	  key();
+  }
 }
 
-#endif /* USE_FULL_ASSERT */
+void key(){
+	lcd=Lcd_create(ports,pins,GPIOB,GPIO_PIN_0,GPIOB,GPIO_PIN_1,LCD_4_BIT_MODE);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_1,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_2,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_3,GPIO_PIN_SET);
 
+	col1=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_4);
+	col2=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_5);
+	col3=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6);
+	col4=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_7);
+	Lcd_cursor(&lcd,0,1);
+
+	if(!col1){
+		Lcd_string(&lcd,"Key 7\n");
+		HAL_Delay(1000);
+	}else if(!col2){
+		Lcd_string(&lcd,"Key 8\n");
+		HAL_Delay(1000);
+	}else if(!col3){
+		Lcd_string(&lcd,"Key 9\n");
+		HAL_Delay(1000);
+	}else if(!col4){
+		Lcd_string(&lcd,"Key % \n");
+		HAL_Delay(1000);
+	}
+
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_1,GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_2,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_3,GPIO_PIN_SET);
+
+	col1=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_4);
+	col2=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_5);
+	col3=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6);
+	col4=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_7);
+	Lcd_cursor(&lcd,0,1);
+
+	if(!col1){
+		Lcd_string(&lcd,"Key 4\n");
+		HAL_Delay(1000);
+	}else if(!col2){
+		Lcd_string(&lcd,"Key 5\n");
+		HAL_Delay(1000);
+	}else if(!col3){
+		Lcd_string(&lcd,"Key 6\n");
+		HAL_Delay(1000);
+	}else if(!col4){
+		Lcd_string(&lcd,"Key x \n");
+		HAL_Delay(1000);
+	}
+
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_1,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_2,GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_3,GPIO_PIN_SET);
+
+	col1=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_4);
+	col2=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_5);
+	col3=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6);
+	col4=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_7);
+	Lcd_cursor(&lcd,0,1);
+
+	if(!col1){
+		Lcd_string(&lcd,"Key 1\n");
+		HAL_Delay(1000);
+	}else if(!col2){
+		Lcd_string(&lcd,"Key 2\n");
+		HAL_Delay(1000);
+	}else if(!col3){
+		Lcd_string(&lcd,"Key 3\n");
+		HAL_Delay(1000);
+	}else if(!col4){
+		Lcd_string(&lcd,"Key - \n");
+		HAL_Delay(1000);
+	}
+
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_0,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_1,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_2,GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOC,GPIO_PIN_3,GPIO_PIN_RESET);
+
+	col1=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_4);
+	col2=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_5);
+	col3=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_6);
+	col4=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_7);
+	Lcd_cursor(&lcd,0,1);
+
+	if(!col1){
+		Lcd_string(&lcd,"Key ON/C \n");
+		HAL_Delay(1000);
+	}else if(!col2){
+		Lcd_string(&lcd,"Key 0\n");
+		HAL_Delay(1000);
+	}else if(!col3){
+		Lcd_string(&lcd,"Key =\n");
+		HAL_Delay(1000);
+	}else if(!col4){
+		Lcd_string(&lcd,"Key + \n");
+		HAL_Delay(1000);
+	}
+}
 ```
-
 
 
 ## Output screen shots of proteus  :
-<img width="1277" height="848" alt="Screenshot 2026-11-27 131150" src="https://github.com/user-attachments/assets/019bc746-ca03-467c-a3fa-a76a076d8367" />
- 
-<img width="1037" height="852" alt="Screenshot 2026-11-27 131137" src="https://github.com/user-attachments/assets/d617dbfe-5d63-4899-8cfb-f7b41951abda" />
-<img width="1092" height="822" alt="Screenshot 2026-11-27 131110" src="https://github.com/user-attachments/assets/8263ec35-f934-4a25-818d-02e5d7922c9b" />
+ ![image](https://github.com/user-attachments/assets/20411dc8-b899-4573-be02-8f7f00583964)
 
- 
+ ![image](https://github.com/user-attachments/assets/8d73a9e3-8e05-43fc-af3e-d588731c3281)
+
+  ![image](https://github.com/user-attachments/assets/c0c3e97d-cf5e-43e5-af95-ac97e02d4ee6)
+
  ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
- <img width="895" height="665" alt="output" src="https://github.com/user-attachments/assets/c45840f9-2f6a-4b7a-aeb2-23ff027aad60" />
- 
+ ![image](https://github.com/user-attachments/assets/884ee562-6787-4070-8c9a-263869eff813)
+
  
 ## Result :
 Interfacing a 4x4 keypad with ARM microcontroller are simulated in proteus and the results are verified.
